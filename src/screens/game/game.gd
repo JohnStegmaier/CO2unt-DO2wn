@@ -813,6 +813,9 @@ func _on_player_died() -> void:
 
 	AudioManager.stop_heartbeat()
 	await _death_overlay.fade_to_black()
+	# Tweens finish after the scene swap pass. Keep the wipe in the tree for
+	# this draw, then request the swap before the next pass.
+	await get_tree().process_frame
 	NavigationManager.go_to_screen(GAME_OVER_SCENE, last_frame)
 
 
